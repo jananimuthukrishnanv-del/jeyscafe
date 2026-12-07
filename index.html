@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jey's Café | Chennai</title>
+  <meta name="description" content="Jey's Café, a rustic vintage coffee and dessert café in Chennai.">
+  <style>
+    :root {
+      --cream: #f7f1e5;
+      --paper: #fffaf0;
+      --espresso: #3b2a20;
+      --caramel: #b5743a;
+      --terracotta: #a55b35;
+      --muted: #6b5646;
+      --line: #e2d5bd;
+      --radius: 10px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: var(--sans); background: var(--cream); color: var(--espresso); line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
+    .eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); margin-bottom: 12px; display: block; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; }
+    h1 { font-size: clamp(38px, 5.5vw, 64px); margin-bottom: 20px; }
+    h2 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px; }
+    h3 { font-size: 22px; margin-bottom: 8px; }
+    p { color: var(--muted); }
+
+    .btn {
+      display: inline-block; padding: 13px 26px; border-radius: 999px; border: 1px solid var(--espresso);
+      font-size: 15px; cursor: pointer; transition: background .2s, color .2s; background: transparent; color: var(--espresso);
+    }
+    .btn:hover { background: var(--espresso); color: var(--paper); }
+    .btn-solid { background: var(--espresso); color: var(--paper); }
+    .btn-solid:hover { background: var(--terracotta); border-color: var(--terracotta); }
+
+    /* Navigation */
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(247, 241, 229, .96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    .nav .container { display: flex; align-items: center; justify-content: space-between; height: 80px; }
+    .brand { font-family: var(--serif); font-size: 22px; }
+    .brand small { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: 2px; color: var(--caramel); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 15px; }
+    .nav-links a:hover { color: var(--caramel); }
+    .nav-cta { padding: 10px 20px; font-size: 14px; }
+    .menu-toggle { display: none; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--espresso); }
+
+    /* Hero */
+    .hero {
+      min-height: 640px; display: flex; align-items: center; padding: 80px 0;
+      background:
+        linear-gradient(90deg, rgba(59,42,32,.88) 0%, rgba(59,42,32,.55) 55%, rgba(59,42,32,.25) 100%),
+        linear-gradient(135deg, #8a5a3b, #3b2a20);
+      color: var(--paper);
+    }
+    .hero p { color: #efe3cc; font-size: 18px; max-width: 520px; margin-bottom: 32px; }
+    .hero .eyebrow { color: #e7b37a; }
+    .hero .btn { color: var(--paper); border-color: var(--paper); }
+    .hero .btn:hover { background: var(--paper); color: var(--espresso); }
+    .hero .btn-solid { background: var(--caramel); border-color: var(--caramel); color: var(--paper); }
+    .hero .btn-solid:hover { background: var(--paper); color: var(--espresso); }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* About */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .photo { border-radius: var(--radius); min-height: 400px; background: linear-gradient(160deg, #c99a6b, #6d4a33); display: flex; align-items: flex-end; padding: 20px; color: var(--paper); font-size: 14px; }
+    .photo-label { background: rgba(59,42,32,.6); padding: 6px 12px; border-radius: 6px; }
+
+    /* Menu cards */
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+    .section-head p { max-width: 460px; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .card-img { height: 200px; background: linear-gradient(135deg, #d9a877, #8a5a3b); }
+    .card:nth-child(2) .card-img { background: linear-gradient(135deg, #a9c3bb, #5b7a70); }
+    .card:nth-child(3) .card-img { background: linear-gradient(135deg, #7a4a30, #3b2a20); }
+    .card:nth-child(4) .card-img { background: linear-gradient(135deg, #f0d9b5, #c9a06a); }
+    .card-body { padding: 22px; flex: 1; }
+    .card-foot { padding: 14px 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--caramel); }
+    .note { font-size: 13px; color: var(--muted); margin-top: 24px; font-style: italic; }
+
+    /* Categories */
+    .categories { background: var(--paper); }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .cat { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--cream); }
+    .cat-img { height: 220px; background: linear-gradient(135deg, #c99a6b, #6d4a33); }
+    .cat:nth-child(2) .cat-img { background: linear-gradient(135deg, #7fa39a, #37524a); }
+    .cat:nth-child(3) .cat-img { background: linear-gradient(135deg, #e2b87e, #9a6134); }
+    .cat:nth-child(4) .cat-img { background: linear-gradient(135deg, #8b5a3c, #2e1f17); }
+    .cat-body { padding: 22px; }
+    .cat ul { list-style: none; margin-top: 12px; }
+    .cat li { padding: 6px 0 6px 16px; position: relative; color: var(--muted); font-size: 15px; border-bottom: 1px dashed var(--line); }
+    .cat li:last-child { border-bottom: none; }
+    .cat li::before { content: ""; position: absolute; left: 0; top: 14px; width: 6px; height: 6px; border-radius: 50%; background: var(--caramel); }
+
+    /* Specialities */
+    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .feature { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .icon { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--caramel); display: flex; align-items: center; justify-content: center; color: var(--caramel); margin-bottom: 18px; font-size: 18px; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 260px 260px; gap: 16px; }
+    .gallery .tile { border-radius: var(--radius); background: linear-gradient(135deg, #c99a6b, #6d4a33); position: relative; overflow: hidden; }
+    .gallery .tile:nth-child(2) { background: linear-gradient(135deg, #e7c9a0, #a46c40); }
+    .gallery .tile:nth-child(3) { background: linear-gradient(135deg, #7fa39a, #37524a); }
+    .gallery .tile:nth-child(4) { background: linear-gradient(135deg, #8b5a3c, #2e1f17); }
+    .gallery .tile:nth-child(5) { background: linear-gradient(135deg, #f0d9b5, #b58555); }
+    .gallery .tile:nth-child(1) { grid-row: span 2; }
+    .gallery .tile span { position: absolute; left: 12px; bottom: 12px; background: rgba(59,42,32,.7); color: var(--paper); font-size: 13px; padding: 4px 10px; border-radius: 6px; }
+    .gallery .tile:hover { filter: brightness(1.05); transform: scale(1.01); transition: transform .3s; }
+
+    /* Reservation */
+    .reserve { background: var(--espresso); color: var(--paper); }
+    .reserve h2, .reserve h3 { color: var(--paper); }
+    .reserve p { color: #e3d4bb; }
+    .reserve .eyebrow { color: #e7b37a; }
+    .reserve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .reserve-photo { border-radius: var(--radius); min-height: 340px; background: linear-gradient(160deg, #b98a5c, #4f3424); margin-bottom: 24px; }
+    .form-card { background: var(--paper); color: var(--espresso); border-radius: var(--radius); padding: 36px; }
+    .form-card h3 { color: var(--espresso); margin-bottom: 24px; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: 14px; margin-bottom: 6px; color: var(--muted); }
+    .field input {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px;
+      font: inherit; background: #fff; color: var(--espresso);
+    }
+    .field input:focus { outline: 2px solid var(--caramel); border-color: transparent; }
+    .field .error { color: #b3261e; font-size: 13px; margin-top: 4px; display: none; }
+    .field.invalid input { border-color: #b3261e; }
+    .field.invalid .error { display: block; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .form-card .btn-solid { width: 100%; padding: 14px; font-size: 16px; }
+    .form-card .btn-solid:disabled { opacity: .6; cursor: wait; }
+    .form-msg { margin-top: 16px; font-size: 15px; padding: 12px 14px; border-radius: 8px; display: none; }
+    .form-msg.success { display: block; background: #e8f3e6; color: #245b2a; }
+    .form-msg.error { display: block; background: #fbe9e7; color: #8a1c14; }
+    .form-note { font-size: 13px; color: var(--muted); margin-top: 14px; text-align: center; }
+
+    /* Reviews */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .review { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .stars { color: var(--caramel); letter-spacing: 3px; margin-bottom: 14px; }
+    .review q { display: block; color: var(--muted); font-style: italic; margin-bottom: 14px; }
+    .review .who { font-size: 14px; color: var(--espresso); }
+
+    /* FAQ */
+    .faq-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: none; padding: 20px 0; font: inherit; font-size: 17px;
+      color: var(--espresso); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq-q::after { content: "+"; font-size: 22px; color: var(--caramel); transition: transform .2s; }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    .faq-a p { padding-bottom: 20px; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .details dl { display: grid; gap: 22px; margin-top: 28px; }
+    .details dt { font-size: 12px; letter-spacing: 2px; color: var(--caramel); text-transform: uppercase; }
+    .details dd { color: var(--espresso); font-size: 16px; }
+    .map { border-radius: var(--radius); min-height: 320px; background: linear-gradient(135deg, #e6d5b8, #c9b08a); display: flex; align-items: center; justify-content: center; color: var(--espresso); text-align: center; padding: 24px; }
+
+    /* Footer */
+    footer { background: #2a1d15; color: #d9c8ab; padding: 64px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 40px; }
+    footer h3 { color: var(--paper); font-size: 20px; }
+    footer .eyebrow { color: #e7b37a; margin-bottom: 14px; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 10px; }
+    footer a:hover { color: #e7b37a; }
+    .footer-bottom { border-top: 1px solid #4a3628; margin-top: 44px; padding-top: 20px; font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .cards, .cat-grid, .features { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 56px 0; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: 80px; left: 0; right: 0; flex-direction: column; gap: 0;
+        background: var(--cream); border-bottom: 1px solid var(--line); display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li a { display: block; padding: 16px 24px; border-top: 1px solid var(--line); }
+      .nav-cta { display: none; }
+      .split, .reserve-grid, .contact-grid, .faq-wrap, .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .cards, .cat-grid, .features, .reviews-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery .tile:nth-child(1) { grid-row: auto; grid-column: span 2; height: 240px; }
+      .gallery .tile { height: 160px; }
+      .hero { min-height: 560px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVIGATION BAR -->
+  <header class="nav">
+    <div class="container">
+      <a href="#home" class="brand">Jey's Café<small>CHENNAI</small></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <a href="#reserve" class="btn btn-solid nav-cta">Book a Table</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 2. HERO -->
+    <section class="hero" id="home">
+      <div class="container">
+        <span class="eyebrow">Vintage Coffee &amp; Desserts</span>
+        <h1>Good Coffee. Sweet Moments.<br>Beautiful Memories.</h1>
+        <p>A cosy, rustic corner in Chennai for slow mornings, warm coffee and desserts worth savouring.</p>
+        <div class="hero-buttons">
+          <a href="#reserve" class="btn btn-solid">Book a Table</a>
+          <a href="#menu" class="btn">Explore the Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT -->
+    <section id="about">
+      <div class="container split">
+        <div class="photo" role="img" aria-label="Rustic vintage café interior with wooden tables, warm pendant lighting, and espresso bar">
+          <span class="photo-label">Image: rustic vintage café interior</span>
+        </div>
+        <div>
+          <span class="eyebrow">About Jey's Café</span>
+          <h2>A Little Corner of Calm in Chennai.</h2>
+          <p>Jey's Café is a rustic, vintage-inspired coffee and dessert café where warm lighting, wooden tables and freshly made food invite you to slow down. Whether you come for a quick espresso or a long catch-up, there's always a place for you here.</p>
+          <p style="margin-top:16px;">[Replace with the exact About text from Figma]</p>
+          <a href="#contact" class="btn" style="margin-top:28px;">Visit Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED MENU -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Our Favourites</span>
+            <h2>A Little Something to Love.</h2>
+          </div>
+          <p>From comforting coffee classics to irresistible sweet treats, discover something special in every bite and sip.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-img" role="img" aria-label="Classic Cappuccino with latte art in a ceramic coffee cup"></div>
+            <div class="card-body">
+              <h3>Classic Cappuccino</h3>
+              <p>Rich espresso balanced with silky steamed milk and a delicate layer of foam.</p>
+            </div>
+            <div class="card-foot">[Price]</div>
+          </article>
+          <article class="card">
+            <div class="card-img" role="img" aria-label="Iced Caramel Latte in a transparent glass"></div>
+            <div class="card-body">
+              <h3>Iced Caramel Latte</h3>
+              <p>Smooth espresso, chilled milk and caramel sweetness served over ice.</p>
+            </div>
+            <div class="card-foot">[Price]</div>
+          </article>
+          <article class="card">
+            <div class="card-img" role="img" aria-label="Chocolate Fudge Brownie served on a rustic plate"></div>
+            <div class="card-body">
+              <h3>Chocolate Fudge Brownie</h3>
+              <p>A rich, chocolate-filled brownie made for every dessert lover.</p>
+            </div>
+            <div class="card-foot">[Price]</div>
+          </article>
+          <article class="card">
+            <div class="card-img" role="img" aria-label="Classic Cheesecake slice on a vintage plate"></div>
+            <div class="card-body">
+              <h3>Classic Cheesecake</h3>
+              <p>A creamy, delicate cheesecake with a buttery biscuit base.</p>
+            </div>
+            <div class="card-foot">[Price]</div>
+          </article>
+        </div>
+        <p class="note">* Sample menu items and prices are for visual preview purposes.</p>
+      </div>
+    </section>
+
+    <!-- 5. FOOD AND BEVERAGE CATEGORIES -->
+    <section class="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Explore Our Menu</span>
+            <h2>Made to Match Your Mood.</h2>
+          </div>
+        </div>
+        <div class="cat-grid">
+          <div class="cat">
+            <div class="cat-img" role="img" aria-label="Hot espresso and steamed ceramic coffee cups"></div>
+            <div class="cat-body">
+              <h3>Hot Coffee</h3>
+              <ul>
+                <li>Espresso</li>
+                <li>Cappuccino</li>
+                <li>Café Latte</li>
+                <li>Mocha</li>
+              </ul>
+            </div>
+          </div>
+          <div class="cat">
+            <div class="cat-img" role="img" aria-label="Refreshing iced coffee drinks in tall glasses"></div>
+            <div class="cat-body">
+              <h3>Cold Coffee</h3>
+              <ul>
+                <li>Iced Latte</li>
+                <li>Cold Coffee</li>
+                <li>Caramel Frappe</li>
+                <li>Mocha Frappe</li>
+              </ul>
+            </div>
+          </div>
+          <div class="cat">
+            <div class="cat-img" role="img" aria-label="Freshly baked butter croissants, muffins, and cookies"></div>
+            <div class="cat-body">
+              <h3>Bakery</h3>
+              <ul>
+                <li>Butter Croissant</li>
+                <li>Chocolate Muffin</li>
+                <li>Cookies</li>
+                <li>Classic Muffin</li>
+              </ul>
+            </div>
+          </div>
+          <div class="cat">
+            <div class="cat-img" role="img" aria-label="Plated chocolate brownie, cheesecake, and waffle desserts"></div>
+            <div class="cat-body">
+              <h3>Desserts</h3>
+              <ul>
+                <li>Chocolate Brownie</li>
+                <li>Cheesecake</li>
+                <li>Chocolate Waffle</li>
+                <li>Pastry</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SPECIALITIES / WHY CHOOSE US -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">The Jey's Experience</span>
+            <h2>Little Things That Make Every Visit Special.</h2>
+          </div>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="icon">&#9749;</div>
+            <h3>Freshly Brewed Coffee</h3>
+            <p>Coffee moments made special with comforting flavours and beautiful aromas.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">&#10047;</div>
+            <h3>Delightful Desserts</h3>
+            <p>Sweet treats for every craving, from rich chocolate to creamy favourites.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">&#10048;</div>
+            <h3>Rustic Ambience</h3>
+            <p>A warm vintage-inspired atmosphere designed for relaxed moments.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">&#9825;</div>
+            <h3>A Place for Everyone</h3>
+            <p>Whether you're meeting friends, spending time with family or enjoying a quiet coffee, there's room for everyone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PHOTO GALLERY -->
+    <section id="gallery" class="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Visual Moments</span>
+            <h2>A Glimpse Into Our Little World.</h2>
+          </div>
+        </div>
+        <div class="gallery">
+          <div class="tile" role="img" aria-label="Rustic vintage café interior with warm lighting"><span>Café interior</span></div>
+          <div class="tile" role="img" aria-label="Cappuccino with delicate latte art"><span>Latte art</span></div>
+          <div class="tile" role="img" aria-label="Barista pouring latte art at the espresso bar"><span>Barista</span></div>
+          <div class="tile" role="img" aria-label="Chocolate fudge brownie on a stoneware plate"><span>Brownie</span></div>
+          <div class="tile" role="img" aria-label="Iced caramel latte in a fluted glass"><span>Iced caramel latte</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TABLE RESERVATION (3 fields only) -->
+    <section class="reserve" id="reserve">
+      <div class="container reserve-grid">
+        <div>
+          <div class="reserve-photo" role="img" aria-label="Cosy vintage café table set with ceramic coffee cups and warm lighting"></div>
+          <span class="eyebrow">Reservations</span>
+          <h2>Your Table Is Waiting.</h2>
+          <p>Planning a coffee date, catching up with friends or spending time with family? Send us a reservation request and let us make your visit special.</p>
+        </div>
+
+        <div class="form-card">
+          <h3>Reserve Your Table</h3>
+          <form id="reservationForm" novalidate>
+            <div class="field" id="fieldName">
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" maxlength="100" required>
+              <div class="error">Please enter your full name (at least 2 letters).</div>
+            </div>
+            <div class="field" id="fieldPhone">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel" placeholder="+91 98XXX XXXXX" autocomplete="tel" maxlength="20" required>
+              <div class="error">Please enter a valid phone number.</div>
+            </div>
+            <div class="field" id="fieldEmail">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+              <div class="error">Please enter a valid email address.</div>
+            </div>
+
+            <!-- Honeypot: hidden from people, bots often fill it -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn btn-solid" id="submitBtn">Request a Table</button>
+          </form>
+          <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+          <p class="form-note">This is a request, not a confirmed booking. We will contact you to confirm.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CUSTOMER REVIEWS (no invented reviews) -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Words From Our Guests</span>
+            <h2>Moments Worth Sharing.</h2>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <div class="review">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <q>Customer review will appear here.</q>
+            <div class="who">[Guest name]</div>
+          </div>
+          <div class="review">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <q>Customer review will appear here.</q>
+            <div class="who">[Guest name]</div>
+          </div>
+          <div class="review">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <q>Customer review will appear here.</q>
+            <div class="who">[Guest name]</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ -->
+    <section class="categories">
+      <div class="container faq-wrap">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2>Got Questions?</h2>
+          <p>We're happy to help make your café experience easier.</p>
+        </div>
+        <div id="faq">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">[FAQ question 1 from Figma]</button>
+            <div class="faq-a"><p>[Answer from Figma]</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">[FAQ question 2 from Figma]</button>
+            <div class="faq-a"><p>[Answer from Figma]</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">[FAQ question 3 from Figma]</button>
+            <div class="faq-a"><p>[Answer from Figma]</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">[FAQ question 4 from Figma]</button>
+            <div class="faq-a"><p>[Answer from Figma]</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">[FAQ question 5 from Figma]</button>
+            <div class="faq-a"><p>[Answer from Figma]</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CONTACT AND LOCATION -->
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="details">
+          <span class="eyebrow">Come Say Hello</span>
+          <h2>We'd Love to See You.</h2>
+          <p>Whether you're stopping by for your favourite coffee or planning a relaxed dessert date, we'd love to welcome you to Jey's Café.</p>
+          <dl>
+            <div><dt>Address</dt><dd>Chennai, Tamil Nadu, India. [Add exact street address]</dd></div>
+            <div><dt>Phone</dt><dd>[Add actual café phone number]</dd></div>
+            <div><dt>Email</dt><dd>[Add actual café email]</dd></div>
+            <div><dt>Opening Hours</dt><dd>[Add actual business hours]</dd></div>
+            <div><dt>Instagram</dt><dd>[Add actual social media link]</dd></div>
+          </dl>
+        </div>
+        <div class="map">
+          <div>
+            <p style="color:var(--espresso); font-size:18px; margin-bottom:8px;">Google Maps placeholder</p>
+            <p>Chennai, Tamil Nadu, India</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 12. FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Jey's Café</h3>
+          <p style="color:#d9c8ab; margin-top:12px;">Good Coffee. Sweet Moments. Beautiful Memories.</p>
+          <p style="color:#bfae92; margin-top:12px; font-size:14px;">A cosy coffee and dessert destination in Chennai where everyone can slow down and feel at home.</p>
+        </div>
+        <div>
+          <span class="eyebrow">Explore</span>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="eyebrow">Visit &amp; Connect</span>
+          <ul>
+            <li>Location: Chennai, India</li>
+            <li>Instagram: [Add actual social media link]</li>
+            <li>Phone: [Add actual café phone number]</li>
+            <li>Email: [Add actual café email]</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Jey's Café. All rights reserved.</span>
+        <span>Chennai, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---- Settings ----
+    // Your deployed Google Apps Script Web App URL
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx5dwKZR2xNb6e4216vLEQAKGxlieKbbcQI7tbcXvcwYlzR8MVujppPYWjvPT9ANFuE/exec';
+
+    // ---- Mobile menu ----
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ---- FAQ accordion ----
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const btn = item.querySelector('.faq-q');
+      const answer = item.querySelector('.faq-a');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        answer.style.maxHeight = isOpen ? answer.scrollHeight + 'px' : '0px';
+      });
+    });
+
+    // ---- Footer year ----
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---- Reservation form ----
+    const form = document.getElementById('reservationForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formMsg = document.getElementById('formMsg');
+
+    const fields = {
+      name:  { el: document.getElementById('name'),  wrap: document.getElementById('fieldName') },
+      phone: { el: document.getElementById('phone'), wrap: document.getElementById('fieldPhone') },
+      email: { el: document.getElementById('email'), wrap: document.getElementById('fieldEmail') }
+    };
+
+    function isValidName(v)  { return v.length >= 2 && v.length <= 100 && /[A-Za-z]/.test(v); }
+    function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && v.length <= 254; }
+    function isValidPhone(v) {
+      const digits = v.replace(/\D/g, '');
+      return /^\+?[0-9][0-9\s\-()]*$/.test(v) && digits.length >= 7 && digits.length <= 15;
+    }
+
+    function setInvalid(key, invalid) {
+      fields[key].wrap.classList.toggle('invalid', invalid);
+    }
+
+    function validateAll() {
+      const values = {
+        name: fields.name.el.value.trim(),
+        phone: fields.phone.el.value.trim(),
+        email: fields.email.el.value.trim()
+      };
+      const checks = {
+        name: isValidName(values.name),
+        phone: isValidPhone(values.phone),
+        email: isValidEmail(values.email)
+      };
+      Object.keys(checks).forEach(key => setInvalid(key, !checks[key]));
+      return { valid: Object.values(checks).every(Boolean), values };
+    }
+
+    // Clear error as the visitor types
+    Object.keys(fields).forEach(key => {
+      fields[key].el.addEventListener('input', () => {
+        if (fields[key].wrap.classList.contains('invalid')) validateAll();
+      });
+    });
+
+    function showMessage(type, text) {
+      formMsg.className = 'form-msg ' + type;
+      formMsg.textContent = text;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      formMsg.className = 'form-msg';
+      formMsg.textContent = '';
+
+      // Honeypot check: if a bot filled the hidden field, pretend it worked
+      if (document.getElementById('website').value) {
+        showMessage('success', 'Thank you! Your table request has been sent.');
+        form.reset();
+        return;
+      }
+
+      const { valid, values } = validateAll();
+      if (!valid) {
+        showMessage('error', 'Please check the highlighted fields and try again.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      // Build the GET request: SCRIPT_URL + "?" + name, email, phone
+      const params = new URLSearchParams({
+        name: values.name,
+        email: values.email,
+        phone: values.phone
+      });
+
+      try {
+        // mode "no-cors" means the browser cannot read the reply.
+        // So we do NOT claim the request was saved; we only say it was sent.
+        // Check the Google Sheet "Responses" tab to confirm the row arrived.
+        await fetch(SCRIPT_URL + '?' + params.toString(), {
+          method: 'GET',
+          mode: 'no-cors'
+        });
+
+        showMessage('success', 'Thank you! Your table request has been sent. We will contact you shortly to confirm your booking.');
+        form.reset();
+      } catch (err) {
+        showMessage('error', 'Sorry, something went wrong while sending your request. Please check your connection and try again.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request a Table';
+      }
+    });
+  </script>
+</body>
+</html>
