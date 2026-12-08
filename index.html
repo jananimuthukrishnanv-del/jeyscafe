@@ -34,6 +34,13 @@
     h3 { font-size: 22px; margin-bottom: 8px; }
     p { color: var(--muted); }
 
+    /* Shared photo setting: every photo box fills its space and is centred */
+    .hero, .photo, .card-img, .cat-img, .gallery .tile, .reserve-photo {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
     .btn {
       display: inline-block; padding: 13px 26px; border-radius: 999px; border: 1px solid var(--espresso);
       font-size: 15px; cursor: pointer; transition: background .2s, color .2s; background: transparent; color: var(--espresso);
@@ -56,9 +63,7 @@
     /* Hero */
     .hero {
       min-height: 640px; display: flex; align-items: center; padding: 80px 0;
-      background:
-        linear-gradient(90deg, rgba(59,42,32,.88) 0%, rgba(59,42,32,.55) 55%, rgba(59,42,32,.25) 100%),
-        linear-gradient(135deg, #8a5a3b, #3b2a20);
+      background-color: #3b2a20;
       color: var(--paper);
     }
     .hero p { color: #efe3cc; font-size: 18px; max-width: 520px; margin-bottom: 32px; }
@@ -71,18 +76,14 @@
 
     /* About */
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-    .photo { border-radius: var(--radius); min-height: 400px; background: linear-gradient(160deg, #c99a6b, #6d4a33); display: flex; align-items: flex-end; padding: 20px; color: var(--paper); font-size: 14px; }
-    .photo-label { background: rgba(59,42,32,.6); padding: 6px 12px; border-radius: 6px; }
+    .photo { border-radius: var(--radius); min-height: 400px; background-color: #6d4a33; }
 
     /* Menu cards */
     .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
     .section-head p { max-width: 460px; }
     .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
     .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-    .card-img { height: 200px; background: linear-gradient(135deg, #d9a877, #8a5a3b); }
-    .card:nth-child(2) .card-img { background: linear-gradient(135deg, #a9c3bb, #5b7a70); }
-    .card:nth-child(3) .card-img { background: linear-gradient(135deg, #7a4a30, #3b2a20); }
-    .card:nth-child(4) .card-img { background: linear-gradient(135deg, #f0d9b5, #c9a06a); }
+    .card-img { height: 200px; background-color: #8a5a3b; }
     .card-body { padding: 22px; flex: 1; }
     .card-foot { padding: 14px 22px; border-top: 1px solid var(--line); font-size: 14px; color: var(--caramel); }
     .note { font-size: 13px; color: var(--muted); margin-top: 24px; font-style: italic; }
@@ -91,10 +92,7 @@
     .categories { background: var(--paper); }
     .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
     .cat { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--cream); }
-    .cat-img { height: 220px; background: linear-gradient(135deg, #c99a6b, #6d4a33); }
-    .cat:nth-child(2) .cat-img { background: linear-gradient(135deg, #7fa39a, #37524a); }
-    .cat:nth-child(3) .cat-img { background: linear-gradient(135deg, #e2b87e, #9a6134); }
-    .cat:nth-child(4) .cat-img { background: linear-gradient(135deg, #8b5a3c, #2e1f17); }
+    .cat-img { height: 220px; background-color: #6d4a33; }
     .cat-body { padding: 22px; }
     .cat ul { list-style: none; margin-top: 12px; }
     .cat li { padding: 6px 0 6px 16px; position: relative; color: var(--muted); font-size: 15px; border-bottom: 1px dashed var(--line); }
@@ -108,11 +106,7 @@
 
     /* Gallery */
     .gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 260px 260px; gap: 16px; }
-    .gallery .tile { border-radius: var(--radius); background: linear-gradient(135deg, #c99a6b, #6d4a33); position: relative; overflow: hidden; }
-    .gallery .tile:nth-child(2) { background: linear-gradient(135deg, #e7c9a0, #a46c40); }
-    .gallery .tile:nth-child(3) { background: linear-gradient(135deg, #7fa39a, #37524a); }
-    .gallery .tile:nth-child(4) { background: linear-gradient(135deg, #8b5a3c, #2e1f17); }
-    .gallery .tile:nth-child(5) { background: linear-gradient(135deg, #f0d9b5, #b58555); }
+    .gallery .tile { border-radius: var(--radius); background-color: #6d4a33; position: relative; overflow: hidden; }
     .gallery .tile:nth-child(1) { grid-row: span 2; }
     .gallery .tile span { position: absolute; left: 12px; bottom: 12px; background: rgba(59,42,32,.7); color: var(--paper); font-size: 13px; padding: 4px 10px; border-radius: 6px; }
     .gallery .tile:hover { filter: brightness(1.05); transform: scale(1.01); transition: transform .3s; }
@@ -123,7 +117,7 @@
     .reserve p { color: #e3d4bb; }
     .reserve .eyebrow { color: #e7b37a; }
     .reserve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-    .reserve-photo { border-radius: var(--radius); min-height: 340px; background: linear-gradient(160deg, #b98a5c, #4f3424); margin-bottom: 24px; }
+    .reserve-photo { border-radius: var(--radius); min-height: 340px; background-color: #4f3424; margin-bottom: 24px; }
     .form-card { background: var(--paper); color: var(--espresso); border-radius: var(--radius); padding: 36px; }
     .form-card h3 { color: var(--espresso); margin-bottom: 24px; }
     .field { margin-bottom: 18px; }
@@ -227,7 +221,7 @@
   <main>
 
     <!-- 2. HERO -->
-    <section class="hero" id="home">
+    <section class="hero" id="home" style="background-image: linear-gradient(90deg, rgba(59,42,32,.88) 0%, rgba(59,42,32,.55) 55%, rgba(59,42,32,.25) 100%), url('hero.jpg');">
       <div class="container">
         <span class="eyebrow">Vintage Coffee &amp; Desserts</span>
         <h1>Good Coffee. Sweet Moments.<br>Beautiful Memories.</h1>
@@ -242,9 +236,7 @@
     <!-- 3. ABOUT -->
     <section id="about">
       <div class="container split">
-        <div class="photo" role="img" aria-label="Rustic vintage café interior with wooden tables, warm pendant lighting, and espresso bar">
-          <span class="photo-label">Image: rustic vintage café interior</span>
-        </div>
+        <div class="photo" style="background-image: url('cafe-interior.jpg');" role="img" aria-label="Rustic vintage café interior with wooden tables and warm lighting"></div>
         <div>
           <span class="eyebrow">About Jey's Café</span>
           <h2>A Little Corner of Calm in Chennai.</h2>
@@ -267,7 +259,7 @@
         </div>
         <div class="cards">
           <article class="card">
-            <div class="card-img" role="img" aria-label="Classic Cappuccino with latte art in a ceramic coffee cup"></div>
+            <div class="card-img" style="background-image: url('cappuccino.jpg');" role="img" aria-label="Classic Cappuccino with latte art in a ceramic coffee cup"></div>
             <div class="card-body">
               <h3>Classic Cappuccino</h3>
               <p>Rich espresso balanced with silky steamed milk and a delicate layer of foam.</p>
@@ -275,7 +267,7 @@
             <div class="card-foot">[Price]</div>
           </article>
           <article class="card">
-            <div class="card-img" role="img" aria-label="Iced Caramel Latte in a transparent glass"></div>
+            <div class="card-img" style="background-image: url('iced-caramel-latte.jpg');" role="img" aria-label="Iced Caramel Latte in a transparent glass"></div>
             <div class="card-body">
               <h3>Iced Caramel Latte</h3>
               <p>Smooth espresso, chilled milk and caramel sweetness served over ice.</p>
@@ -283,7 +275,7 @@
             <div class="card-foot">[Price]</div>
           </article>
           <article class="card">
-            <div class="card-img" role="img" aria-label="Chocolate Fudge Brownie served on a rustic plate"></div>
+            <div class="card-img" style="background-image: url('brownie.jpg');" role="img" aria-label="Chocolate Fudge Brownie served on a rustic plate"></div>
             <div class="card-body">
               <h3>Chocolate Fudge Brownie</h3>
               <p>A rich, chocolate-filled brownie made for every dessert lover.</p>
@@ -291,7 +283,7 @@
             <div class="card-foot">[Price]</div>
           </article>
           <article class="card">
-            <div class="card-img" role="img" aria-label="Classic Cheesecake slice on a vintage plate"></div>
+            <div class="card-img" style="background-image: url('cheesecake.jpg');" role="img" aria-label="Classic Cheesecake slice on a vintage plate"></div>
             <div class="card-body">
               <h3>Classic Cheesecake</h3>
               <p>A creamy, delicate cheesecake with a buttery biscuit base.</p>
@@ -314,7 +306,7 @@
         </div>
         <div class="cat-grid">
           <div class="cat">
-            <div class="cat-img" role="img" aria-label="Hot espresso and steamed ceramic coffee cups"></div>
+            <div class="cat-img" style="background-image: url('espresso.jpg');" role="img" aria-label="Hot espresso and steamed ceramic coffee cups"></div>
             <div class="cat-body">
               <h3>Hot Coffee</h3>
               <ul>
@@ -326,7 +318,7 @@
             </div>
           </div>
           <div class="cat">
-            <div class="cat-img" role="img" aria-label="Refreshing iced coffee drinks in tall glasses"></div>
+            <div class="cat-img" style="background-image: url('iced-coffee.jpg');" role="img" aria-label="Refreshing iced coffee drinks in tall glasses"></div>
             <div class="cat-body">
               <h3>Cold Coffee</h3>
               <ul>
@@ -338,7 +330,7 @@
             </div>
           </div>
           <div class="cat">
-            <div class="cat-img" role="img" aria-label="Freshly baked butter croissants, muffins, and cookies"></div>
+            <div class="cat-img" style="background-image: url('croissant.jpg');" role="img" aria-label="Freshly baked butter croissants, muffins, and cookies"></div>
             <div class="cat-body">
               <h3>Bakery</h3>
               <ul>
@@ -350,7 +342,7 @@
             </div>
           </div>
           <div class="cat">
-            <div class="cat-img" role="img" aria-label="Plated chocolate brownie, cheesecake, and waffle desserts"></div>
+            <div class="cat-img" style="background-image: url('desserts.jpg');" role="img" aria-label="Plated chocolate brownie, cheesecake, and waffle desserts"></div>
             <div class="cat-body">
               <h3>Desserts</h3>
               <ul>
@@ -409,11 +401,11 @@
           </div>
         </div>
         <div class="gallery">
-          <div class="tile" role="img" aria-label="Rustic vintage café interior with warm lighting"><span>Café interior</span></div>
-          <div class="tile" role="img" aria-label="Cappuccino with delicate latte art"><span>Latte art</span></div>
-          <div class="tile" role="img" aria-label="Barista pouring latte art at the espresso bar"><span>Barista</span></div>
-          <div class="tile" role="img" aria-label="Chocolate fudge brownie on a stoneware plate"><span>Brownie</span></div>
-          <div class="tile" role="img" aria-label="Iced caramel latte in a fluted glass"><span>Iced caramel latte</span></div>
+          <div class="tile" style="background-image: url('gallery-1.jpg');" role="img" aria-label="Rustic vintage café interior with warm lighting"><span>Café interior</span></div>
+          <div class="tile" style="background-image: url('gallery-2.jpg');" role="img" aria-label="Cappuccino with delicate latte art"><span>Latte art</span></div>
+          <div class="tile" style="background-image: url('gallery-3.jpg');" role="img" aria-label="Barista pouring latte art at the espresso bar"><span>Barista</span></div>
+          <div class="tile" style="background-image: url('gallery-4.jpg');" role="img" aria-label="Chocolate fudge brownie on a stoneware plate"><span>Brownie</span></div>
+          <div class="tile" style="background-image: url('gallery-5.jpg');" role="img" aria-label="Iced caramel latte in a fluted glass"><span>Iced caramel latte</span></div>
         </div>
       </div>
     </section>
@@ -422,7 +414,7 @@
     <section class="reserve" id="reserve">
       <div class="container reserve-grid">
         <div>
-          <div class="reserve-photo" role="img" aria-label="Cosy vintage café table set with ceramic coffee cups and warm lighting"></div>
+          <div class="reserve-photo" style="background-image: url('reserve.jpg');" role="img" aria-label="Cosy vintage café table set with ceramic coffee cups and warm lighting"></div>
           <span class="eyebrow">Reservations</span>
           <h2>Your Table Is Waiting.</h2>
           <p>Planning a coffee date, catching up with friends or spending time with family? Send us a reservation request and let us make your visit special.</p>
@@ -461,7 +453,7 @@
       </div>
     </section>
 
-    <!-- 9. CUSTOMER REVIEWS (no invented reviews) -->
+    <!-- 9. CUSTOMER REVIEWS -->
     <section>
       <div class="container">
         <div class="section-head">
@@ -534,8 +526,8 @@
             <div><dt>Address</dt><dd>Chennai, Tamil Nadu, India.</dd></div>
             <div><dt>Phone</dt><dd>+91 78965 43123</dd></div>
             <div><dt>Email</dt><dd>jeyscafe@gmail.com</dd></div>
-            <div><dt>Opening Hours</dt><dd>5.00 pm - 1.00 am </dd></div>
-            <div><dt>Instagram</dt><dd>jeys_cafe </dd></div>
+            <div><dt>Opening Hours</dt><dd>5.00 pm - 1.00 am</dd></div>
+            <div><dt>Instagram</dt><dd>jeys_cafe</dd></div>
           </dl>
         </div>
         <div class="map">
